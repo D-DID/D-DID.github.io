@@ -11,6 +11,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 	</head>
+	<body class="is-preload">
 
 		<!-- Header -->
 			<div id="header">
@@ -84,13 +85,13 @@
 									<article class="item">
 										<a href="#" class="image fit"><img src="images/pic02.jpg" alt="" /></a>
 										<header>
-											<h3>국가전문자격증</h3>
+											<h3>국가전문자격증 (2급)</h3>
 										</header>
 									</article>
 									<article class="item">
 										<a href="#" class="image fit"><img src="images/pic03.jpg" alt="" /></a>
 										<header>
-											<h3>국가전문자격증</h3>
+											<h3>국가전문자격증 (1급)</h3>
 										</header>
 									</article>
 								</div>
@@ -154,7 +155,7 @@
 								<h2>Contact</h2>
 							</header>
 
-							<p>궁금한 점이 있으시거나 함꼐 일할 기회가 있다면 언제든지 편하게 연락 주세요.</p>
+							<p>궁금한 점이 있으시거나 함께 일할 기회가 있다면 언제든지 편하게 연락 주세요.</p>
 
 							<ul class="icons">
 								<li><a href="https://github.com/D-DID" class="icon brands fa-github" target="_blank" rel="noopener"><span class="label">Github</span></a></li>
@@ -162,15 +163,15 @@
 								<li><a href="mailto:pccream@naver.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
 							</ul>
 
-							<form method="post" action="#">
+							<form id="contact-form" method="post" action="#">
 								<div class="row">
-									<div class="col-6 col-12-mobile"><input type="text" name="name" placeholder="Name" /></div>
-									<div class="col-6 col-12-mobile"><input type="text" name="email" placeholder="Email" /></div>
+									<div class="col-6 col-12-mobile"><input type="text" id="cf-name" name="name" placeholder="Name" /></div>
+									<div class="col-6 col-12-mobile"><input type="text" id="cf-email" name="email" placeholder="Email" /></div>
 									<div class="col-12">
-										<textarea name="message" placeholder="Message"></textarea>
+										<textarea id="cf-message" name="message" placeholder="Message"></textarea>
 									</div>
 									<div class="col-12">
-										<a href="mailto:pccream@naver.com" class="button">Send Message</a>
+										<a href="mailto:pccream@naver.com" id="cf-submit" class="button">Send Message</a>
 									</div>
 								</div>
 							</form>
@@ -198,6 +199,27 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+
+			<!-- Contact form: fill mailto with the typed name/email/message on click -->
+			<script>
+				document.addEventListener('DOMContentLoaded', function () {
+					var btn = document.getElementById('cf-submit');
+					if (!btn) return;
+					btn.addEventListener('click', function () {
+						var name = document.getElementById('cf-name').value.trim();
+						var email = document.getElementById('cf-email').value.trim();
+						var message = document.getElementById('cf-message').value.trim();
+						var subject = encodeURIComponent(name ? name + '님 문의' : '포트폴리오 문의');
+						var bodyLines = [];
+						if (name) bodyLines.push('이름: ' + name);
+						if (email) bodyLines.push('회신 이메일: ' + email);
+						bodyLines.push('');
+						bodyLines.push(message);
+						var body = encodeURIComponent(bodyLines.join('\n'));
+						btn.setAttribute('href', 'mailto:pccream@naver.com?subject=' + subject + '&body=' + body);
+					});
+				});
+			</script>
 
 	</body>
 </html>
