@@ -85,3 +85,8 @@
 }
 /* 특허 이미지: 글자가 잘리지 않게 전체 표시 */
 .project .thumb:not(.stack):not(.grid) img { object-fit: contain; }
+
+/* 특허 도면: 흰 배경에 전체 표시 */
+.project .thumb.figure { background: #fff; padding: 10px; border-right: 1px solid rgba(0, 0, 0, 0.06); }
+.project .thumb.figure { contain: none; min-height: 0; border-bottom: 0; }
+.project .thumb.figure img { height: auto; object-fit: initial; }
