@@ -1,9 +1,5 @@
 /* 포트폴리오 개편용 추가 스타일 (main.css는 그대로 두고 여기서만 덮어씀) */
 
-/* 히어로 숫자 줄 */
-.stats { list-style: none; padding: 0; margin: 1.5em 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6em 1.6em; }
-.stats li { padding: 0; font-size: 0.95em; }
-.stats strong { display: block; font-size: 1.6em; line-height: 1.2; }
 #top footer .button { margin: 0.3em; }
 
 /* 프로젝트 카드 */
@@ -48,3 +44,8 @@
 	.timeline li { flex-direction: column; gap: 0.2em; }
 	.skills th { width: auto; white-space: normal; }
 }
+
+/* 히어로 배경: 오른쪽 나자르 본주가 잘리지 않게 오른쪽 기준으로 맞춤 */
+#main > section.one { background-position: 85% center; }
+#top header h2, #top header p { text-shadow: 0 1px 8px rgba(0, 0, 40, 0.55); }
+@media screen and (max-width: 736px) { #main > section.one { background-position: 100% center; } }
