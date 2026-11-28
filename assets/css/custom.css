@@ -1,0 +1,50 @@
+/* 포트폴리오 개편용 추가 스타일 (main.css는 그대로 두고 여기서만 덮어씀) */
+
+/* 히어로 숫자 줄 */
+.stats { list-style: none; padding: 0; margin: 1.5em 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6em 1.6em; }
+.stats li { padding: 0; font-size: 0.95em; }
+.stats strong { display: block; font-size: 1.6em; line-height: 1.2; }
+#top footer .button { margin: 0.3em; }
+
+/* 프로젝트 카드 */
+.project { background: #fff; box-shadow: 0 0.05em 0.15em 0 rgba(0, 0, 0, 0.08); margin: 0 0 2em; text-align: left; display: flex; flex-wrap: wrap; }
+.project .thumb { flex: 0 0 34%; min-width: 220px; background: #e8edec; }
+.project .thumb { background: #2b1518; display: flex; align-items: center; }
+.project .thumb img { display: block; width: 100%; height: auto; }
+.project .body { flex: 1 1 380px; padding: 1.6em 1.8em; }
+.project.featured { border-top: 4px solid #1F3F6B; }
+.project h3 { margin: 0 0 0.2em; font-size: 1.25em; }
+.project .meta { margin: 0 0 0.9em; font-size: 0.85em; color: #6b7676; }
+.project .badge { display: inline-block; font-size: 0.75em; font-weight: 700; color: #fff; background: #1F3F6B; padding: 0.1em 0.6em; border-radius: 3px; margin-left: 0.4em; vertical-align: middle; }
+.project ul.points { margin: 0 0 1em 1.2em; padding: 0; }
+.project ul.points li { padding-left: 0.2em; margin-bottom: 0.3em; }
+.tags { list-style: none; padding: 0; margin: 0 0 1em; display: flex; flex-wrap: wrap; gap: 0.4em; }
+.tags li { padding: 0.15em 0.6em; font-size: 0.78em; background: #eef2f6; color: #1F3F6B; border-radius: 3px; }
+.links { display: flex; flex-wrap: wrap; gap: 0.6em; }
+.links .button { font-size: 0.8em; padding: 0.4em 1.2em; margin: 0; }
+.links a.button.ghost, .links a.button.ghost:hover { background: #fff !important; color: #1F3F6B !important; box-shadow: inset 0 0 0 2px #1F3F6B; }
+
+/* 경력 타임라인 */
+.timeline { list-style: none; padding: 0; margin: 0 auto; max-width: 46em; text-align: left; }
+.timeline li { display: flex; gap: 1.2em; padding: 0.9em 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.timeline .when { flex: 0 0 9.5em; font-size: 0.9em; color: #6b7676; font-variant-numeric: tabular-nums; }
+.timeline .what strong { display: block; }
+.timeline .what span { font-size: 0.9em; color: #4f5b5b; }
+
+/* 기술 표 */
+.skills { width: 100%; max-width: 46em; margin: 0 auto; text-align: left; border-collapse: collapse; }
+.skills th, .skills td { padding: 0.7em 0.8em; border-bottom: 1px solid rgba(0, 0, 0, 0.08); vertical-align: top; }
+.skills th { width: 9em; font-weight: 700; white-space: nowrap; background: none !important; color: #1F3F6B !important; border: 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.skills tr, .skills tbody tr:nth-child(2n+1) { background: none !important; }
+.skills td { border: 0; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+.skills td { color: #2f3a3a; }
+.skills td small { display: block; color: #6b7676; font-size: 0.85em; }
+
+/* About 문단 */
+#about .lead { max-width: 40em; margin: 0 auto; text-align: left; }
+
+@media screen and (max-width: 736px) {
+	.project .thumb { flex-basis: 100%; }
+	.timeline li { flex-direction: column; gap: 0.2em; }
+	.skills th { width: auto; white-space: normal; }
+}
